@@ -540,6 +540,26 @@
     .hero{ padding-block:28px 48px; }
     .collage{ height:440px; }
   }
+
+  /* compact hero */
+  .hero{ padding-block:28px 44px; gap:32px; grid-template-columns:1.25fr .75fr; }
+  .hello-hand{ font-size:1.35rem; margin-bottom:0; }
+  .hero h1 .n1{ font-size:clamp(3.2rem, 8vw, 6.2rem); }
+  .hero h1 .n2{ font-size:clamp(2.9rem, 7.2vw, 5.4rem); }
+  .boxes{ margin-top:16px; font-size:clamp(1.15rem, 2vw, 1.5rem); }
+  .hero-role{ margin-top:16px; }
+  .hero-intro{ margin-top:6px; }
+  .hero-actions{ margin-top:18px; }
+  .collage{ height:360px; max-width:300px; }
+  .photo-card{ width:230px; top:10px; left:20px; padding:10px 10px 0; }
+  .photo-card figcaption{ font-size:1.2rem; padding:6px 0 8px; }
+  .monogram{ font-size:4.2rem; }
+  .marquee-track span{ padding:10px 11px; font-size:1.25rem; }
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; gap:20px; padding-block:20px 36px; }
+    .collage{ height:290px; max-width:none; }
+    .photo-card{ width:190px; left:50%; margin-left:-95px; }
+  }
 </style>
 </head>
 <body>
