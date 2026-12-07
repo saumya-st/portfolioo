@@ -596,16 +596,37 @@
   <section class="section wrap" id="work" aria-labelledby="work-title">
     <div class="section-intro">
       <h2 id="work-title"><span class="title-box" style="--bg-box:var(--navy); --fg-box:#F6EDD5">Selected projects</span></h2>
-      <p>Three projects I've designed and built end to end.</p>
+      <p>Two projects I designed and built end to end, and one team project.</p>
     </div>
     <div class="projects">
       <article class="project">
-        <p class="hand margin-note" aria-hidden="true">graded by real tests</p>
+        <p class="hand margin-note" aria-hidden="true">2,000 of 2,000 delivered</p>
         <span class="tape tape-butter" aria-hidden="true"></span>
         <div class="cover cover-1">
           <div class="halftone" aria-hidden="true" style="--dot:var(--violet)"></div>
+          <h3><span class="t-serif">Wren</span></h3>
+          <p class="box" style="--r:-1deg">Webhook delivery platform</p>
+        </div>
+        <div class="project-body">
+          <ul class="project-points">
+            <li>Delivers each event to every subscribed endpoint with HMAC-SHA256 signatures, idempotency keys, and 8 jittered retries over about 28 hours, with a full log of every attempt and one-click replay.</li>
+            <li>The queue is a Postgres table: workers claim deliveries with FOR UPDATE SKIP LOCKED and leases, so any number of them run at-least-once without taking the same job. URLs are re-checked after DNS lookup to block SSRF.</li>
+            <li>Chaos-tested through the real API: 2,000 of 2,000 events delivered with zero duplicates while the receiver failed 20% of requests, at 426 events/s on Postgres 17 in CI.</li>
+          </ul>
+          <ul class="tags" aria-label="Tech stack"><li>TypeScript</li><li>Hono</li><li>PostgreSQL</li><li>Drizzle</li><li>React</li><li>Docker</li></ul>
+          <p class="project-links">
+            <a href="https://github.com/saumya-st/wren" target="_blank" rel="noopener">Source code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="project">
+        <p class="hand margin-note" aria-hidden="true">graded by real tests</p>
+        <span class="tape tape-blush" aria-hidden="true"></span>
+        <div class="cover cover-2">
+          <div class="halftone" aria-hidden="true" style="--dot:var(--moss)"></div>
           <h3><span class="t-sans">Defend</span></h3>
-          <p class="box" style="--r:-1deg">Prove you understand your own code</p>
+          <p class="box" style="--r:1deg">Prove you understand your own code</p>
         </div>
         <div class="project-body">
           <ul class="project-points">
@@ -621,44 +642,23 @@
       </article>
 
       <article class="project">
-        <p class="hand margin-note" aria-hidden="true">works offline</p>
-        <span class="tape tape-blush" aria-hidden="true"></span>
-        <div class="cover cover-2">
-          <div class="halftone" aria-hidden="true" style="--dot:var(--moss)"></div>
-          <h3><span class="t-serif">Jansewa</span></h3>
-          <p class="box" style="--r:1deg">Offline-first civic issue reporting app</p>
-        </div>
-        <div class="project-body">
-          <ul class="project-points">
-            <li>IndexedDB queues complaints during connectivity gaps and syncs them once the user is back online.</li>
-            <li>Firebase authentication and Firestore status updates, with Supabase for image storage; separate citizen, engineer, and supervisor roles across the resolution workflow.</li>
-            <li>Gemini suggests an issue priority and Leaflet maps add location context, helping authorities triage reports.</li>
-          </ul>
-          <ul class="tags" aria-label="Tech stack"><li>React</li><li>Firebase</li><li>Supabase</li><li>IndexedDB</li><li>Gemini</li><li>Leaflet</li></ul>
-          <p class="project-links">
-            <a href="https://github.com/saumya-st/JANSEWA-PROJECT" target="_blank" rel="noopener">Source code</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="project">
-        <p class="hand margin-note" aria-hidden="true">tested + CI</p>
+        <p class="hand margin-note" aria-hidden="true">64 tests + CI</p>
         <span class="tape" aria-hidden="true"></span>
         <div class="cover cover-3">
           <div class="halftone" aria-hidden="true" style="--dot:var(--rose)"></div>
-          <h3><span class="t-sans">AI Study</span> <span class="t-serif">Coach</span></h3>
-          <p class="box" style="--r:-1deg">AI study planner that builds personalized schedules</p>
+          <h3><span class="t-sans">Kisan</span><span class="t-serif">Sathi</span></h3>
+          <p class="box" style="--r:-1deg">Virtual queues for farmers at mandis (team of 4)</p>
         </div>
         <div class="project-body">
           <ul class="project-points">
-            <li>Turns subjects, priorities, and available study windows into personalized, time-blocked schedules through the Groq API.</li>
-            <li>SQLite-backed session logging and an analytics dashboard for streaks, total hours, focus trends, and CSV export, deployed on Streamlit Cloud.</li>
-            <li>Scheduling, analytics, persistence, and UI live in separate modules, with pytest coverage for analytics and database code running in GitHub Actions.</li>
+            <li>Team-built MERN app: farmers book a virtual token, watch a live queue board over Socket.IO, and get wait-time estimates learned from past visits, in Hindi or English.</li>
+            <li>I wrote the backend test suite: 64 API tests with node:test, Supertest, and an in-memory MongoDB covering auth, token booking, operator actions, notifications, and wait-time estimates.</li>
+            <li>I also set up GitHub Actions CI and the API docs, fixed a Mongoose update bug, and stopped stack traces leaking outside development.</li>
           </ul>
-          <ul class="tags" aria-label="Tech stack"><li>Python</li><li>Streamlit</li><li>SQLite</li><li>Groq API</li><li>pytest</li></ul>
+          <ul class="tags" aria-label="Tech stack"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li><li>Socket.IO</li></ul>
           <p class="project-links">
-            <a href="https://stae-study.streamlit.app/" target="_blank" rel="noopener">Live app</a>
-            <a href="https://github.com/saumya-st/STUDY-ASSIS" target="_blank" rel="noopener">Source code</a>
+            <a href="https://kisan-sathi-bay.vercel.app" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/TanyaVaish-17/KisanSathi" target="_blank" rel="noopener">Source code</a>
           </p>
         </div>
       </article>
