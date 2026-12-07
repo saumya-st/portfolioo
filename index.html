@@ -469,6 +469,36 @@
   /* fewer props: the right-now card takes the full row */
   .now-grid{ grid-template-columns:minmax(0, 720px); }
   .note-card{ transform:none; }
+
+  /* compact layout: same content, less empty space */
+  .section{ padding-block:60px; }
+  .section-intro{ margin-bottom:28px; }
+  .section-intro p{ margin-top:10px; }
+  .hero{ padding-block:44px 64px; }
+  .collage{ height:470px; }
+  .now-grid{ grid-template-columns:1fr; }
+  .now-grid > div{ display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:48px; align-items:start; }
+  .now-grid .section-intro{ margin-bottom:0; }
+  .project:nth-child(2){ margin-top:20px; }
+  .cover{ min-height:150px; padding:24px 22px 18px; }
+  .project-body{ padding:18px 22px; }
+  .more-link{ margin-top:22px; }
+  .manuscript{ padding-top:34px; padding-bottom:30px; }
+  .ms-rule{ margin:20px 0; }
+  .ms-takeaway{ margin-top:22px; }
+  .poster{ padding-block:0 28px; }
+  .poster-sheet{ padding:20px 20px 10px; }
+  .poster-foot{ margin-top:20px; }
+  .certs-title{ margin:36px 0 16px; }
+  .hello{ padding:56px 48px 48px; }
+  .pc-grid{ margin-top:36px; }
+  footer{ padding-block:20px 28px; }
+  @media (max-width:860px){
+    .now-grid > div{ grid-template-columns:1fr; gap:24px; }
+    .section{ padding-block:44px; }
+    .hero{ padding-block:28px 48px; }
+    .collage{ height:440px; }
+  }
 </style>
 </head>
 <body>
