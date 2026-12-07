@@ -257,6 +257,37 @@
   .spiral-text{ position:absolute; left:50%; top:50%; width:36%; transform:translate(-50%, -50%); text-align:center; font-size:max(.9rem, 4cqi); line-height:1.5; color:var(--ink); }
   @media (max-width:860px){ .now-grid{ grid-template-columns:1fr; } }
 
+  .now-list li:nth-child(4){ --dotc:var(--navy); }
+
+  /* research, set like a manuscript */
+  .research-band{ position:relative; }
+  .manuscript{ position:relative; background:#FFFDF8; border:1px solid var(--rule); border-radius:6px; box-shadow:var(--shadow); padding:44px clamp(22px, 5vw, 64px) 40px; }
+  .manuscript::before{ content:''; position:absolute; left:clamp(10px, 2.4vw, 30px); top:28px; bottom:28px; width:1px; background:rgba(196,71,95,.35); }
+  .ms-kicker{ font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin:0 0 14px; }
+  .ms-kicker .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--moss); margin-right:8px; vertical-align:1px; }
+  .ms-title{ font-family:var(--serif); font-weight:500; font-size:clamp(1.5rem, 3.1vw, 2.2rem); line-height:1.18; max-width:30ch; margin:0; }
+  .ms-title em{ color:var(--rose); }
+  .ms-meta{ margin:14px 0 0; color:var(--ink-soft); font-size:.95rem; }
+  .ms-rule{ border:0; border-top:1px solid var(--rule); margin:28px 0; }
+  .ms-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start; }
+  .ms-label{ font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--navy); margin:0 0 8px; }
+  .ms-text{ margin:0 0 18px; line-height:1.7; max-width:58ch; }
+  .ms-figure{ margin:0; padding:20px 20px 14px; background:var(--paper); border-radius:6px; }
+  .ms-figure svg{ display:block; width:100%; height:auto; }
+  .ms-figure figcaption{ font-size:.85rem; color:var(--ink-soft); margin-top:10px; line-height:1.5; }
+  .ms-figure figcaption b{ font-family:var(--serif); font-style:italic; font-weight:600; color:var(--ink); }
+  .findings{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px; }
+  .findings li{ border-top:2px solid var(--ink); padding-top:14px; }
+  .findings .fig{ display:block; font-family:var(--serif); font-size:clamp(2rem, 4vw, 2.7rem); line-height:1; color:var(--rose); margin-bottom:10px; }
+  .findings .fig small{ font-size:.45em; color:var(--ink-soft); margin-left:4px; }
+  .findings p{ margin:0; font-size:.95rem; line-height:1.6; color:var(--ink-soft); }
+  .findings strong{ color:var(--ink); font-weight:600; }
+  .ms-takeaway{ margin:30px 0 0; padding:16px 20px; border-left:3px solid var(--navy); background:rgba(52,71,138,.06); font-family:var(--serif); font-style:italic; font-size:1.08rem; line-height:1.55; }
+  .ms-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none; }
+  .ms-tags li{ font-size:.8rem; padding:4px 10px; border:1px solid var(--rule); border-radius:999px; color:var(--ink-soft); }
+  .research-band .margin-note{ position:absolute; right:clamp(8px, 4vw, 48px); top:-14px; transform:rotate(3deg); font-size:1.3rem; }
+  @media (max-width:860px){ .ms-grid{ grid-template-columns:1fr; } .findings{ grid-template-columns:1fr; gap:20px; } }
+
   /* projects as mini posters */
   .projects{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px; align-items:start; }
   .project{ position:relative; background:var(--paper); border-radius:8px; box-shadow:var(--shadow); transition:transform .3s ease, box-shadow .3s ease; }
@@ -492,6 +523,7 @@
     <ul class="nav-menu" id="nav-menu">
       <li><a href="#now">Now</a></li>
       <li><a href="#work">Projects</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#about">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -567,15 +599,16 @@
         <div>
           <div class="section-intro">
             <h2 id="now-title"><span class="title-box" style="--bg-box:var(--butter); --fg-box:var(--ink)">Right now</span></h2>
-            <p>A few things on my desk. Some of it is still taking shape, and that's the part I enjoy most.</p>
+            <p>What has my attention this season: one research question, one system heading to production, and two topics I can't stop reading about.</p>
           </div>
           <div class="note-card">
             <svg class="paperclip"><use href="#clip"/></svg>
             <p class="label">Currently</p>
             <ul class="now-list">
-              <li><strong>Building a RAG system for research papers</strong><span>Python, LLMs, and a lot of reading</span></li>
-              <li><strong>Experimenting with AI agents</strong><span>learning how they plan, use tools, and recover from mistakes</span></li>
-              <li><strong>Working toward my first research paper</strong><span>the direction is still taking shape</span></li>
+              <li><strong>Researching where speech pipelines lose words</strong><span>separating the mistakes of the voice-activity gate from those of the recogniser <a href="#research">(read more)</a></span></li>
+              <li><strong>Taking Wren to production</strong><span>a webhook delivery platform, chaos-tested at 2,000 of 2,000 delivered; a public demo is next</span></li>
+              <li><strong>Building a RAG system for research papers</strong><span>retrieval that can cite the exact passage it relied on, not just sound confident</span></li>
+              <li><strong>Studying how AI agents fail</strong><span>how they plan, use tools, and recover from their own mistakes</span></li>
             </ul>
           </div>
         </div>
@@ -664,6 +697,69 @@
       </article>
     </div>
     <p class="more-link"><span class="hand" aria-hidden="true">psst,</span>more experiments and coursework are on <a href="https://github.com/saumya-st" target="_blank" rel="noopener">my GitHub</a>.</p>
+  </section>
+  </div>
+
+  <div class="research-band">
+  <section class="section wrap" id="research" aria-labelledby="research-title">
+    <div class="section-intro">
+      <h2 id="research-title"><span class="title-box" style="--bg-box:var(--navy); --fg-box:#F6EDD5">Research</span></h2>
+      <p>I like questions where the standard metric hides the interesting part. Here is one I have been working on in speech recognition.</p>
+    </div>
+
+    <article class="manuscript" aria-labelledby="ms-title">
+      <p class="hand margin-note" aria-hidden="true">ongoing research ✦</p>
+      <p class="ms-kicker"><span class="dot" aria-hidden="true"></span>Speech recognition &middot; error analysis</p>
+      <h3 class="ms-title" id="ms-title">Where speech pipelines lose words: <em>separating the errors of the voice-activity gate from the errors of the recogniser</em></h3>
+
+      <hr class="ms-rule">
+
+      <div class="ms-grid">
+        <div>
+          <p class="ms-label">The question</p>
+          <p class="ms-text">Whisper pipelines put a voice activity detector in front of the recogniser to skip silence and suppress hallucinations. Word error rate then reports a single number, and it cannot say <em>who</em> made each mistake: the gate that decided a word was not speech, or the model that misheard it.</p>
+          <p class="ms-label">What I built</p>
+          <p class="ms-text">An evaluation pipeline that attributes every error to its source at the word level: words the gate never passed, words the recogniser got wrong, and text invented inside admitted noise. It compares close-talk and distant microphones recording the same meetings, then isolates causes with simulated rooms that vary speech level and reverberation independently.</p>
+        </div>
+        <figure class="ms-figure">
+          <svg viewBox="0 0 320 150" role="img" aria-labelledby="ms-fig-t">
+            <title id="ms-fig-t">The same voice-activity gate costs almost nothing on a close microphone and many words on a distant one.</title>
+            <text x="0" y="14" font-size="11" fill="#5F5868" font-family="Instrument Sans, sans-serif">Extra word errors caused by the gate</text>
+            <line x1="92" y1="26" x2="92" y2="122" stroke="#D9D0C3"/>
+            <text x="0" y="56" font-size="12" fill="#2A2433" font-family="Instrument Sans, sans-serif">Close mic</text>
+            <rect x="92" y="42" width="11" height="22" rx="2" fill="#7E6CB8"/>
+            <text x="110" y="58" font-size="13" fill="#2A2433" font-family="Bodoni Moda, Georgia, serif">tiny</text>
+            <text x="0" y="100" font-size="12" fill="#2A2433" font-family="Instrument Sans, sans-serif">Distant mic</text>
+            <rect x="92" y="86" width="196" height="22" rx="2" fill="#C4475F"/>
+            <text x="92" y="140" font-size="10" fill="#5F5868" font-family="Instrument Sans, sans-serif">same meetings, same moment, two microphones</text>
+          </svg>
+          <figcaption><b>Fig.</b> On a distant microphone the gate, not the recogniser, causes most of the extra errors, roughly twenty times more than on a close one.</figcaption>
+        </figure>
+      </div>
+
+      <hr class="ms-rule">
+
+      <ol class="findings" aria-label="Key findings">
+        <li>
+          <span class="fig">1 in 5</span>
+          <p><strong>words never reach the recogniser</strong> on a distant microphone. Hallucinated text in silence, the usual worry, turned out to be negligible.</p>
+        </li>
+        <li>
+          <span class="fig">&#8531;<small>at most</small></span>
+          <p><strong>of the loss comes from quiet speech alone</strong>, and almost none from reverberation alone. It is the two together that make the gate throw speech away.</p>
+        </li>
+        <li>
+          <span class="fig">2<small>times</small></span>
+          <p><strong>the miss rate for the first and last words</strong> of an utterance. Cleaning up reverberation only for the gate's input already recovers some of the loss.</p>
+        </li>
+      </ol>
+
+      <p class="ms-takeaway">Takeaway: a single error rate hides where a pipeline fails. Measuring the gate separately shows what to fix first.</p>
+
+      <ul class="ms-tags" aria-label="Technology">
+        <li>Python</li><li>Whisper (faster-whisper)</li><li>Silero VAD</li><li>WebRTC VAD</li><li>pyroomacoustics</li><li>NumPy</li><li>SciPy</li><li>pandas</li><li>Matplotlib</li>
+      </ul>
+    </article>
   </section>
   </div>
 
